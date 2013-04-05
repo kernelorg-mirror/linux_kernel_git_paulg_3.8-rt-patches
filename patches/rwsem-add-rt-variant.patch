@@ -5,9 +5,9 @@ Date: Wed, 29 Jun 2011 21:02:53 +0200
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 ---
  include/linux/rwsem.h    |    6 ++
- include/linux/rwsem_rt.h |  121 +++++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/rwsem_rt.h |  128 +++++++++++++++++++++++++++++++++++++++++++++++
  lib/Makefile             |    3 +
- 3 files changed, 130 insertions(+)
+ 3 files changed, 137 insertions(+)
 
 --- a/include/linux/rwsem.h
 +++ b/include/linux/rwsem.h
@@ -31,7 +31,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  #endif /* _LINUX_RWSEM_H */
 --- /dev/null
 +++ b/include/linux/rwsem_rt.h
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,128 @@
 +#ifndef _LINUX_RWSEM_RT_H
 +#define _LINUX_RWSEM_RT_H
 +
@@ -67,15 +67,22 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 +#define DECLARE_RWSEM(lockname) \
 +	struct rw_semaphore lockname = __RWSEM_INITIALIZER(lockname)
 +
-+extern void  __rt_rwsem_init(struct rw_semaphore *rwsem, char *name,
++extern void  __rt_rwsem_init(struct rw_semaphore *rwsem, const char *name,
 +				     struct lock_class_key *key);
++
++#define __rt_init_rwsem(sem, name, key)			\
++	do {						\
++		rt_mutex_init(&(sem)->lock);		\
++		__rt_rwsem_init((sem), (name), (key));\
++	} while (0)
++
++#define __init_rwsem(sem, name, key) __rt_init_rwsem(sem, name, key)
 +
 +# define rt_init_rwsem(sem)				\
 +do {							\
 +	static struct lock_class_key __key;		\
 +							\
-+	rt_mutex_init(&(sem)->lock);			\
-+	__rt_rwsem_init((sem), #sem, &__key);		\
++	__rt_init_rwsem((sem), #sem, &__key);		\
 +} while (0)
 +
 +extern void  rt_down_write(struct rw_semaphore *rwsem);
@@ -155,7 +162,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 +#endif
 --- a/lib/Makefile
 +++ b/lib/Makefile
-@@ -38,9 +38,12 @@ obj-$(CONFIG_HAS_IOMEM) += iomap_copy.o
+@@ -38,8 +38,11 @@ obj-$(CONFIG_HAS_IOMEM) += iomap_copy.o
  obj-$(CONFIG_CHECK_SIGNATURE) += check_signature.o
  obj-$(CONFIG_DEBUG_LOCKING_API_SELFTESTS) += locking-selftest.o
  obj-$(CONFIG_DEBUG_SPINLOCK) += spinlock_debug.o
@@ -163,8 +170,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 +ifneq ($(CONFIG_PREEMPT_RT_FULL),y)
  lib-$(CONFIG_RWSEM_GENERIC_SPINLOCK) += rwsem-spinlock.o
  lib-$(CONFIG_RWSEM_XCHGADD_ALGORITHM) += rwsem.o
- lib-$(CONFIG_PERCPU_RWSEM) += percpu-rwsem.o
 +endif
+ lib-$(CONFIG_PERCPU_RWSEM) += percpu-rwsem.o
  
  CFLAGS_hweight.o = $(subst $(quote),,$(CONFIG_ARCH_HWEIGHT_CFLAGS))
- obj-$(CONFIG_GENERIC_HWEIGHT) += hweight.o

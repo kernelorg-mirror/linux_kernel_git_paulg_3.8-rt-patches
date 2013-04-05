@@ -790,7 +790,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 +}
 +EXPORT_SYMBOL(rt_down_read_nested);
 +
-+void  __rt_rwsem_init(struct rw_semaphore *rwsem, char *name,
++void  __rt_rwsem_init(struct rw_semaphore *rwsem, const char *name,
 +			      struct lock_class_key *key)
 +{
 +#ifdef CONFIG_DEBUG_LOCK_ALLOC

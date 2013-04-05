@@ -398,6 +398,7 @@ rt-add-rt-spinlock-to-headers.patch
 rt-add-rt-to-mutex-headers.patch
 rwsem-add-rt-variant.patch
 rt-add-rt-locks.patch
+percpu-rwsem-compilefix.patch
 
 # RTMUTEX Fallout
 tasklist-lock-fix-section-conflict.patch
@@ -580,6 +581,8 @@ powerpc-fsl-msi-use-a-different-locklcass-for-the-ca.patch
 i2c-omap-drop-the-lock-hard-irq-context.patch
 spi-omap-mcspi-check-condition-also-after-timeout.patch
 HACK-printk-drop-the-logbuf_lock-more-often.patch
+fscache_compile_fix.patch
+i915_compile_fix.patch
 
 # Enable full RT
 powerpc-preempt-lazy-support.patch
@@ -594,6 +597,7 @@ block-use-cpu-chill.patch
 mm-bounce-local-irq-save-nort.patch
 mmci-remove-bogus-irq-save.patch
 slub-enable-irqs-for-no-wait.patch
+slub_delay_ctor_on_rt.patch
 idle-state.patch
 might-sleep-check-for-idle.patch
 wait-simple-rework-for-completions.patch
