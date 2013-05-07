@@ -11,11 +11,9 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/net/ethernet/ti/cpsw.c |    8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
-index 1b2126d..4701ab3 100644
 --- a/drivers/net/ethernet/ti/cpsw.c
 +++ b/drivers/net/ethernet/ti/cpsw.c
-@@ -1424,8 +1424,12 @@ static int cpsw_probe_dt(struct cpsw_platform_data *data,
+@@ -1467,8 +1467,12 @@ static int cpsw_probe_dt(struct cpsw_pla
  
  	if (of_property_read_u32(node, "active_slave", &prop)) {
  		pr_err("Missing active_slave property in the DT.\n");
@@ -30,6 +28,3 @@ index 1b2126d..4701ab3 100644
  	}
  	data->active_slave = prop;
  
--- 
-1.7.10.4
-

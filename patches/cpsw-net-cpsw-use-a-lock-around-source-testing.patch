@@ -14,11 +14,9 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/net/ethernet/ti/cpsw.c |   12 ++++++++++--
  1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
-index 2633be6..ef942cd 100644
 --- a/drivers/net/ethernet/ti/cpsw.c
 +++ b/drivers/net/ethernet/ti/cpsw.c
-@@ -490,7 +490,7 @@ void cpsw_rx_handler(void *token, int len, int status)
+@@ -490,7 +490,7 @@ void cpsw_rx_handler(void *token, int le
  		skb_put(skb, len);
  		cpts_rx_timestamp(priv->cpts, skb);
  		skb->protocol = eth_type_trans(skb, ndev);
@@ -27,7 +25,7 @@ index 2633be6..ef942cd 100644
  		priv->stats.rx_bytes += len;
  		priv->stats.rx_packets++;
  	} else {
-@@ -507,19 +507,24 @@ void cpsw_rx_handler(void *token, int len, int status)
+@@ -507,19 +507,24 @@ void cpsw_rx_handler(void *token, int le
  static irqreturn_t cpsw_interrupt(int irq, void *dev_id)
  {
  	struct cpsw_priv *priv = dev_id;
@@ -53,7 +51,7 @@ index 2633be6..ef942cd 100644
  
  	if (netif_running(priv->ndev)) {
  		napi_schedule(&priv->napi);
-@@ -541,7 +546,9 @@ static int cpsw_poll(struct napi_struct *napi, int budget)
+@@ -541,7 +546,9 @@ static int cpsw_poll(struct napi_struct
  {
  	struct cpsw_priv	*priv = napi_to_priv(napi);
  	int			num_tx, num_rx;
@@ -63,7 +61,7 @@ index 2633be6..ef942cd 100644
  	num_tx = cpdma_chan_process(priv->txch, 128);
  	if (num_tx)
  		cpdma_ctlr_eoi(priv->dma, CPDMA_EOI_TX);
-@@ -559,6 +566,7 @@ static int cpsw_poll(struct napi_struct *napi, int budget)
+@@ -559,6 +566,7 @@ static int cpsw_poll(struct napi_struct
  			prim_cpsw->irq_enabled = true;
  		}
  	}
@@ -71,6 +69,3 @@ index 2633be6..ef942cd 100644
  
  	if (num_rx || num_tx)
  		cpsw_dbg(priv, intr, "poll %d rx, %d tx pkts\n",
--- 
-1.7.10.4
-

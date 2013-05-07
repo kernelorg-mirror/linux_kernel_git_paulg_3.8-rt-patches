@@ -13,11 +13,9 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  fs/fscache/page.c |   13 ++++++++-----
  1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/fs/fscache/page.c b/fs/fscache/page.c
-index ff000e5..c84696c 100644
 --- a/fs/fscache/page.c
 +++ b/fs/fscache/page.c
-@@ -796,11 +796,13 @@ void fscache_invalidate_writes(struct fscache_cookie *cookie)
+@@ -796,11 +796,13 @@ void fscache_invalidate_writes(struct fs
  
  	_enter("");
  
@@ -36,7 +34,7 @@ index ff000e5..c84696c 100644
  		for (i = n - 1; i >= 0; i--) {
  			page = results[i];
  			radix_tree_delete(&cookie->stores, page->index);
-@@ -810,6 +812,7 @@ void fscache_invalidate_writes(struct fscache_cookie *cookie)
+@@ -810,6 +812,7 @@ void fscache_invalidate_writes(struct fs
  
  		for (i = n - 1; i >= 0; i--)
  			page_cache_release(results[i]);
@@ -44,6 +42,3 @@ index ff000e5..c84696c 100644
  	}
  
  	spin_unlock(&cookie->stores_lock);
--- 
-1.7.10.4
-

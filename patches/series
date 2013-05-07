@@ -276,7 +276,6 @@ mm-page-alloc-fix.patch
 
 # MM SWAP
 mm-convert-swap-to-percpu-locked.patch
-swap-Use-unique-local-lock-name-for-swap_lock.patch
 
 # MM vmstat
 mm-make-vmstat-rt-aware.patch
@@ -411,7 +410,6 @@ rt-mutex-add-sleeping-spinlocks-support.patch
 spinlock-types-separate-raw.patch
 rtmutex-avoid-include-hell.patch
 rt-add-rt-spinlock-to-headers.patch
-spinlock-include-cache.h.patch
 rt-add-rt-to-mutex-headers.patch
 rwsem-add-rt-variant.patch
 rt-add-rt-locks.patch
@@ -607,7 +605,6 @@ drm-i915-move-i915_trace_irq_get-out-of-the-tracing-.patch
 
 # Enable full RT
 powerpc-preempt-lazy-support.patch
-powerpc-64bit-PREEMPT_RT-Check-preempt_count-before-.patch
 wait-simple-implementation.patch
 rcutiny-use-simple-waitqueue.patch
 treercu-use-simple-waitqueue.patch
@@ -624,7 +621,6 @@ idle-state.patch
 might-sleep-check-for-idle.patch
 wait-simple-rework-for-completions.patch
 completion-use-simple-wait-queues.patch
-sched-fix-the-wrong-macro-name-of-CONFIG_DEBUG_PREEM.patch
 
 kconfig-disable-a-few-options-rt.patch
 kconfig-preempt-rt-full.patch
