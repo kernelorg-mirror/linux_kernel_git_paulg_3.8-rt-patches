@@ -63,6 +63,7 @@ arm-allow-irq-threading.patch
 # Submitted to PPC ML
 ############################################################
 ppc-mark-low-level-handlers-no-thread.patch
+powerpc-32bit-Store-temporary-result-in-r0-instead-o.patch
 
 ############################################################
 # Submitted on LKML
@@ -447,6 +448,7 @@ fs-ntfs-disable-interrupt-non-rt.patch
 
 # X86
 x86-mce-timer-hrtimer.patch
+x86-mce-fix-mce-timer-interval.patch
 x86-mce-Defer-mce-wakeups-to-threads-for-PREEMPT_RT.patch
 x86-stackprot-no-random-on-rt.patch
 x86-use-gen-rwsem-spinlocks-rt.patch
