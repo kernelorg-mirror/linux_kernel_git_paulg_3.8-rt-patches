@@ -600,6 +600,8 @@ preempt-lazy-support.patch
 x86-preempt-lazy.patch
 arm-preempt-lazy-support.patch
 
+acpi-rt-Convert-acpi_gbl_hardware-lock-back-to-a-raw.patch
+
 # 3.8 changes
 net-make-devnet_rename_seq-a-mutex.patch
 powerpc-fsl-msi-use-a-different-locklcass-for-the-ca.patch
@@ -608,9 +610,8 @@ spi-omap-mcspi-check-condition-also-after-timeout.patch
 HACK-printk-drop-the-logbuf_lock-more-often.patch
 fs-fscache-remove-spin_lock-from-the-condition-in-wh.patch
 i915_compile_fix.patch
-#
-# XXX need feedback
-drm-i915-move-i915_trace_irq_get-out-of-the-tracing-.patch
+gpu-i915-allow-the-user-not-to-do-the-wbinvd.patch
+drm-i915-drop-trace_i915_gem_ring_dispatch-onrt.patch
 
 # XXX most likely not required
 kernel-workqueue-Add-PF_THREAD_BOUND-after-set_cpu.patch
