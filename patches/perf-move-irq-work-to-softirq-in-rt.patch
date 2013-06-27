@@ -39,7 +39,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	while (llnode != NULL) {
 --- a/kernel/timer.c
 +++ b/kernel/timer.c
-@@ -1419,7 +1419,7 @@ void update_process_times(int user_tick)
+@@ -1421,7 +1421,7 @@ void update_process_times(int user_tick)
  	scheduler_tick();
  	run_local_timers();
  	rcu_check_callbacks(cpu, user_tick);
@@ -48,7 +48,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	if (in_irq())
  		irq_work_run();
  #endif
-@@ -1433,6 +1433,10 @@ static void run_timer_softirq(struct sof
+@@ -1435,6 +1435,10 @@ static void run_timer_softirq(struct sof
  {
  	struct tvec_base *base = __this_cpu_read(tvec_bases);
  

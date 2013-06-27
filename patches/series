@@ -22,6 +22,8 @@ generic-cmpxchg-use-raw-local-irq.patch
 0001-of-fix-recursive-locking-in-of_get_next_available_ch.patch
 tcp-force-a-dst-refcount-when-prequeue-packet.patch
 
+genirq-Set-irq-thread-to-RT-priority-on-creation.patch
+
 ############################################################
 # UPSTREAM FIXES, patches pending
 ############################################################
@@ -312,6 +314,7 @@ relay-fix-timer-madness.patch
 
 # TIMERS
 timers-prepare-for-full-preemption.patch
+timers-prepare-for-full-preemption-improve.patch
 timers-preempt-rt-support.patch
 timers-mov-printk_tick-to-soft-interrupt.patch
 timer-delay-waking-softirqs-from-the-jiffy-tick.patch
@@ -564,6 +567,8 @@ lockdep-selftest-only-do-hardirq-context-test-for-raw-spinlock.patch
 fs-jbd-pull-plug-when-waiting-for-space.patch
 perf-make-swevent-hrtimer-irqsafe.patch
 cpu-rt-rework-cpu-down.patch
+kernel-cpu-fix-cpu-down-problem-if-kthread-s-cpu-is-.patch
+kernel-hotplug-restore-original-cpu-mask-oncpu-down.patch
 
 # Stable-rt stuff: Fold back when Steve grabbed it
 random-make-it-work-on-rt.patch
@@ -606,6 +611,9 @@ i915_compile_fix.patch
 #
 # XXX need feedback
 drm-i915-move-i915_trace_irq_get-out-of-the-tracing-.patch
+
+# XXX most likely not required
+kernel-workqueue-Add-PF_THREAD_BOUND-after-set_cpu.patch
 
 # Enable full RT
 powerpc-preempt-lazy-support.patch

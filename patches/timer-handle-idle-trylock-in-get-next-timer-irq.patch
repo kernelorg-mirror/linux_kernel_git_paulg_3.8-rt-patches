@@ -51,7 +51,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  EXPORT_SYMBOL(rt_spin_trylock);
 --- a/kernel/timer.c
 +++ b/kernel/timer.c
-@@ -1380,9 +1380,10 @@ unsigned long get_next_timer_interrupt(u
+@@ -1382,9 +1382,10 @@ unsigned long get_next_timer_interrupt(u
  	/*
  	 * On PREEMPT_RT we cannot sleep here. If the trylock does not
  	 * succeed then we return the worst-case 'expires in 1 tick'
@@ -64,7 +64,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  		return  now + 1;
  #else
  	spin_lock(&base->lock);
-@@ -1392,7 +1393,11 @@ unsigned long get_next_timer_interrupt(u
+@@ -1394,7 +1395,11 @@ unsigned long get_next_timer_interrupt(u
  			base->next_timer = __next_timer_interrupt(base);
  		expires = base->next_timer;
  	}

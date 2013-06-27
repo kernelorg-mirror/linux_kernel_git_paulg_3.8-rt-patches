@@ -81,7 +81,7 @@ Cc: stable-rt@vger.kernel.org
  	return ret;
  }
  
-@@ -1127,6 +1135,9 @@ __setup_irq(unsigned int irq, struct irq
+@@ -1128,6 +1136,9 @@ __setup_irq(unsigned int irq, struct irq
  			irqd_set(&desc->irq_data, IRQD_NO_BALANCING);
  		}
  

@@ -16,11 +16,9 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/x86/kernel/cpu/mcheck/mce.c |    7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/mcheck/mce.c b/arch/x86/kernel/cpu/mcheck/mce.c
-index 332e133..f54c5bf 100644
 --- a/arch/x86/kernel/cpu/mcheck/mce.c
 +++ b/arch/x86/kernel/cpu/mcheck/mce.c
-@@ -1295,7 +1295,8 @@ static enum hrtimer_restart mce_timer_fn(struct hrtimer *timer)
+@@ -1294,7 +1294,8 @@ static enum hrtimer_restart mce_timer_fn
  	__this_cpu_write(mce_next_interval, iv);
  	/* Might have become 0 after CMCI storm subsided */
  	if (iv) {
@@ -30,7 +28,7 @@ index 332e133..f54c5bf 100644
  		return HRTIMER_RESTART;
  	}
  	return HRTIMER_NORESTART;
-@@ -1323,7 +1324,7 @@ void mce_timer_kick(unsigned long interval)
+@@ -1322,7 +1323,7 @@ void mce_timer_kick(unsigned long interv
  		}
  	} else {
  		hrtimer_start_range_ns(t,
@@ -39,7 +37,7 @@ index 332e133..f54c5bf 100644
  				0, HRTIMER_MODE_REL_PINNED);
  	}
  	if (interval < iv)
-@@ -1691,7 +1692,7 @@ static void mce_start_timer(unsigned int cpu, struct hrtimer *t)
+@@ -1649,7 +1650,7 @@ static void mce_start_timer(unsigned int
  	if (mca_cfg.ignore_ce || !iv)
  		return;
  
@@ -48,6 +46,3 @@ index 332e133..f54c5bf 100644
  			0, HRTIMER_MODE_REL_PINNED);
  }
  
--- 
-1.7.10.4
-

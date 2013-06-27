@@ -27,11 +27,9 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/powerpc/kernel/entry_32.S |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/kernel/entry_32.S b/arch/powerpc/kernel/entry_32.S
-index 95b884e..086dce7 100644
 --- a/arch/powerpc/kernel/entry_32.S
 +++ b/arch/powerpc/kernel/entry_32.S
-@@ -851,7 +851,7 @@ user_exc_return:		/* r10 contains MSR_KERNEL here */
+@@ -851,7 +851,7 @@ resume_kernel:
  	/* check current_thread_info, _TIF_EMULATE_STACK_STORE */
  	CURRENT_THREAD_INFO(r9, r1)
  	lwz	r8,TI_FLAGS(r9)
@@ -40,6 +38,3 @@ index 95b884e..086dce7 100644
  	beq+	1f
  
  	addi	r8,r1,INT_FRAME_SIZE	/* Get the kprobed function entry */
--- 
-1.7.10.4
-

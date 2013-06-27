@@ -355,7 +355,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  
  /*
   * The timer bases:
-@@ -971,6 +972,17 @@ int __hrtimer_start_range_ns(struct hrti
+@@ -975,6 +976,17 @@ int __hrtimer_start_range_ns(struct hrti
  #endif
  	}
  
@@ -373,7 +373,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	hrtimer_set_expires_range_ns(timer, tim, delta_ns);
  
  	timer_stats_hrtimer_set_start_info(timer);
-@@ -1247,6 +1259,8 @@ static void __run_hrtimer(struct hrtimer
+@@ -1251,6 +1263,8 @@ static void __run_hrtimer(struct hrtimer
  
  #ifdef CONFIG_HIGH_RES_TIMERS
  
@@ -382,7 +382,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  /*
   * High resolution timer interrupt
   * Called with interrupts disabled
-@@ -1290,6 +1304,15 @@ retry:
+@@ -1294,6 +1308,15 @@ retry:
  
  			timer = container_of(node, struct hrtimer, node);
  

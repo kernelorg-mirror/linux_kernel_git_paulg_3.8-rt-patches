@@ -10,7 +10,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 
 --- a/kernel/timer.c
 +++ b/kernel/timer.c
-@@ -1352,7 +1352,17 @@ unsigned long get_next_timer_interrupt(u
+@@ -1354,7 +1354,17 @@ unsigned long get_next_timer_interrupt(u
  	if (cpu_is_offline(smp_processor_id()))
  		return expires;
  
@@ -28,7 +28,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	if (base->active_timers) {
  		if (time_before_eq(base->next_timer, base->timer_jiffies))
  			base->next_timer = __next_timer_interrupt(base);
-@@ -1362,7 +1372,6 @@ unsigned long get_next_timer_interrupt(u
+@@ -1364,7 +1374,6 @@ unsigned long get_next_timer_interrupt(u
  
  	if (time_before_eq(expires, now))
  		return now;
@@ -36,7 +36,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	return cmp_next_hrtimer_event(now, expires);
  }
  #endif
-@@ -1752,7 +1761,7 @@ static void __cpuinit migrate_timers(int
+@@ -1756,7 +1765,7 @@ static void __cpuinit migrate_timers(int
  
  	BUG_ON(cpu_online(cpu));
  	old_base = per_cpu(tvec_bases, cpu);
@@ -45,7 +45,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  	/*
  	 * The caller is globally serialized and nobody else
  	 * takes two locks at once, deadlock is not possible.
-@@ -1773,7 +1782,7 @@ static void __cpuinit migrate_timers(int
+@@ -1777,7 +1786,7 @@ static void __cpuinit migrate_timers(int
  
  	spin_unlock(&old_base->lock);
  	spin_unlock_irq(&new_base->lock);

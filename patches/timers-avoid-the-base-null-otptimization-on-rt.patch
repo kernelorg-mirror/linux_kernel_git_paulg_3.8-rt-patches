@@ -12,7 +12,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 
 --- a/kernel/timer.c
 +++ b/kernel/timer.c
-@@ -717,6 +717,36 @@ static struct tvec_base *lock_timer_base
+@@ -719,6 +719,36 @@ static struct tvec_base *lock_timer_base
  	}
  }
  
@@ -49,7 +49,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  static inline int
  __mod_timer(struct timer_list *timer, unsigned long expires,
  						bool pending_only, int pinned)
-@@ -755,14 +785,8 @@ __mod_timer(struct timer_list *timer, un
+@@ -757,14 +787,8 @@ __mod_timer(struct timer_list *timer, un
  		 * handler yet has not finished. This also guarantees that
  		 * the timer is serialized wrt itself.
  		 */

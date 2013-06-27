@@ -58,7 +58,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 
 --- a/kernel/timer.c
 +++ b/kernel/timer.c
-@@ -1387,13 +1387,13 @@ void update_process_times(int user_tick)
+@@ -1389,13 +1389,13 @@ void update_process_times(int user_tick)
  
  	/* Note: this timer irq context must be accounted for as well. */
  	account_process_tick(p, user_tick);

@@ -73,7 +73,7 @@ Link: http://lkml.kernel.org/n/tip-275i87sl8e1jcamtchmehonm@git.kernel.org
  	int nr_cpus_allowed;
  	cpumask_t cpus_allowed;
  
-@@ -2811,11 +2813,22 @@ static inline void set_task_cpu(struct t
+@@ -2801,11 +2803,22 @@ static inline void set_task_cpu(struct t
  
  #endif /* CONFIG_SMP */
  

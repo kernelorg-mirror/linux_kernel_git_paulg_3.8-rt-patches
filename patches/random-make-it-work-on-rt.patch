@@ -99,7 +99,7 @@ Cc: stable-rt@vger.kernel.org
  		note_interrupt(irq, desc, retval);
 --- a/kernel/irq/manage.c
 +++ b/kernel/irq/manage.c
-@@ -879,6 +879,12 @@ static int irq_thread(void *data)
+@@ -874,6 +874,12 @@ static int irq_thread(void *data)
  		if (!noirqdebug)
  			note_interrupt(action->irq, desc, action_ret);
  

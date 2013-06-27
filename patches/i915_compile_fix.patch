@@ -44,7 +44,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  
  		/* Non-interruptible callers can't handle -EAGAIN, hence return
  		 * -EIO unconditionally for these. */
-@@ -4366,7 +4360,7 @@ static bool mutex_is_locked_by(struct mu
+@@ -4384,7 +4378,7 @@ static bool mutex_is_locked_by(struct mu
  	if (!mutex_is_locked(mutex))
  		return false;
  
