@@ -65,18 +65,16 @@ Cc: stable-rt@vger.kernel.org
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- drivers/acpi/acpica/acglobal.h  |  2 +-
- drivers/acpi/acpica/hwregs.c    |  4 ++--
- drivers/acpi/acpica/hwxface.c   |  4 ++--
- drivers/acpi/acpica/utmutex.c   |  4 ++--
- include/acpi/platform/aclinux.h | 14 ++++++++++++++
+ drivers/acpi/acpica/acglobal.h  |    2 +-
+ drivers/acpi/acpica/hwregs.c    |    4 ++--
+ drivers/acpi/acpica/hwxface.c   |    4 ++--
+ drivers/acpi/acpica/utmutex.c   |    4 ++--
+ include/acpi/platform/aclinux.h |   14 ++++++++++++++
  5 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/acpi/acpica/acglobal.h b/drivers/acpi/acpica/acglobal.h
-index 64472e4..26b3cc7 100644
 --- a/drivers/acpi/acpica/acglobal.h
 +++ b/drivers/acpi/acpica/acglobal.h
-@@ -231,7 +231,7 @@ ACPI_EXTERN u8 acpi_gbl_global_lock_pending;
+@@ -231,7 +231,7 @@ ACPI_EXTERN u8 acpi_gbl_global_lock_pend
   * interrupt level
   */
  ACPI_EXTERN acpi_spinlock acpi_gbl_gpe_lock;	/* For GPE data structs and registers */
@@ -85,11 +83,9 @@ index 64472e4..26b3cc7 100644
  
  /*****************************************************************************
   *
-diff --git a/drivers/acpi/acpica/hwregs.c b/drivers/acpi/acpica/hwregs.c
-index f4e5750..1feedd3 100644
 --- a/drivers/acpi/acpica/hwregs.c
 +++ b/drivers/acpi/acpica/hwregs.c
-@@ -270,14 +270,14 @@ acpi_status acpi_hw_clear_acpi_status(void)
+@@ -270,14 +270,14 @@ acpi_status acpi_hw_clear_acpi_status(vo
  			  ACPI_BITMASK_ALL_FIXED_STATUS,
  			  ACPI_FORMAT_UINT64(acpi_gbl_xpm1a_status.address)));
  
@@ -106,11 +102,9 @@ index f4e5750..1feedd3 100644
  
  	if (ACPI_FAILURE(status))
  		goto exit;
-diff --git a/drivers/acpi/acpica/hwxface.c b/drivers/acpi/acpica/hwxface.c
-index 05a154c..9e2d253 100644
 --- a/drivers/acpi/acpica/hwxface.c
 +++ b/drivers/acpi/acpica/hwxface.c
-@@ -365,7 +365,7 @@ acpi_status acpi_write_bit_register(u32 register_id, u32 value)
+@@ -365,7 +365,7 @@ acpi_status acpi_write_bit_register(u32
  		return_ACPI_STATUS(AE_BAD_PARAMETER);
  	}
  
@@ -119,7 +113,7 @@ index 05a154c..9e2d253 100644
  
  	/*
  	 * At this point, we know that the parent register is one of the
-@@ -426,7 +426,7 @@ acpi_status acpi_write_bit_register(u32 register_id, u32 value)
+@@ -426,7 +426,7 @@ acpi_status acpi_write_bit_register(u32
  
  unlock_and_exit:
  
@@ -128,11 +122,9 @@ index 05a154c..9e2d253 100644
  	return_ACPI_STATUS(status);
  }
  
-diff --git a/drivers/acpi/acpica/utmutex.c b/drivers/acpi/acpica/utmutex.c
-index 5ccf57c..db85f08 100644
 --- a/drivers/acpi/acpica/utmutex.c
 +++ b/drivers/acpi/acpica/utmutex.c
-@@ -88,7 +88,7 @@ acpi_status acpi_ut_mutex_initialize(void)
+@@ -88,7 +88,7 @@ acpi_status acpi_ut_mutex_initialize(voi
  		return_ACPI_STATUS (status);
  	}
  
@@ -150,8 +142,6 @@ index 5ccf57c..db85f08 100644
  
  	/* Delete the reader/writer lock */
  
-diff --git a/include/acpi/platform/aclinux.h b/include/acpi/platform/aclinux.h
-index 85d5d8f..59445e5 100644
 --- a/include/acpi/platform/aclinux.h
 +++ b/include/acpi/platform/aclinux.h
 @@ -72,6 +72,7 @@
@@ -162,7 +152,7 @@ index 85d5d8f..59445e5 100644
  #define acpi_cpu_flags                      unsigned long
  
  #else /* !__KERNEL__ */
-@@ -175,6 +176,19 @@ static inline void *acpi_os_acquire_object(acpi_cache_t * cache)
+@@ -175,6 +176,19 @@ static inline void *acpi_os_acquire_obje
  	lock ? AE_OK : AE_NO_MEMORY;				\
  })
  
@@ -182,6 +172,3 @@ index 85d5d8f..59445e5 100644
  #endif /* __KERNEL__ */
  
  #endif /* __ACLINUX_H__ */
--- 
-1.8.3.1
-

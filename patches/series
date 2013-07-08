@@ -248,6 +248,7 @@ net-wireless-warn-nort.patch
 mm-cgroup-page-bit-spinlock.patch
 fs-replace-bh_uptodate_lock-for-rt.patch
 fs-jbd-replace-bh_state-lock.patch
+list_bl.h-make-list-head-locking-RT-safe.patch
 
 # GENIRQ
 genirq-nodebug-shirq.patch
