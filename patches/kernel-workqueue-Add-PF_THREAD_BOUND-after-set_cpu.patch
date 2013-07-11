@@ -15,7 +15,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -1637,8 +1637,11 @@ __acquires(&gcwq->lock)
+@@ -1638,8 +1638,11 @@ __acquires(&gcwq->lock)
  		 * it races with cpu hotunplug operation.  Verify
  		 * against GCWQ_DISASSOCIATED.
  		 */

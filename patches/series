@@ -249,6 +249,7 @@ mm-cgroup-page-bit-spinlock.patch
 fs-replace-bh_uptodate_lock-for-rt.patch
 fs-jbd-replace-bh_state-lock.patch
 list_bl.h-make-list-head-locking-RT-safe.patch
+list_bl.h-fix-it-for-for-SMP-DEBUG_SPINLOCK.patch
 
 # GENIRQ
 genirq-nodebug-shirq.patch
@@ -468,6 +469,7 @@ workqueue-use-locallock.patch
 # CHECKME workqueue-fix-PF_THREAD_BOUND.patch
 # CHECKME workqueue-hotplug-fix.patch
 # CHECKME workqueue-more-hotplug-fallout.patch
+workqueue-vs-ata-piix-livelock-fixup.patch
 
 # DEBUGOBJECTS
 debugobjects-rt.patch
